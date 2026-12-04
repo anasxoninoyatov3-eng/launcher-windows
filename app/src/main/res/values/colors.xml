@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="win11_accent">#60CDFF</color>
+    <color name="win11_accent_dark">#0078D4</color>
+    <color name="win11_accent_pressed">#4CC2FF</color>
+    <color name="win11_surface">#E820242C</color>
+    <color name="win11_surface_solid">#242933</color>
+    <color name="win11_surface_card">#1AFFFFFF</color>
+    <color name="win11_surface_card_hover">#2BFFFFFF</color>
+    <color name="win11_taskbar_bg">#DE1B1F27</color>
+    <color name="win11_border">#2BFFFFFF</color>
+    <color name="win11_divider">#1FFFFFFF</color>
+    <color name="win11_text_primary">#FFFFFF</color>
+    <color name="win11_text_secondary">#B8C2D1</color>
+    <color name="win11_tile_active">#0078D4</color>
+    <color name="win11_tile_inactive">#1EFFFFFF</color>
+    <color name="win11_danger">#F1707A</color>
+</resources>

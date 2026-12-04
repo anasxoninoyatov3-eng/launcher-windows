@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Win11 Launcher</string>
+    <string name="search_hint">Ilovalar va sozlamalarni qidirish...</string>
+    <string name="pinned">Qadalgan (Pinned)</string>
+    <string name="all_apps">Barcha ilovalar</string>
+    <string name="recommended">Tavsiya etilgan</string>
+    <string name="back">Orqaga</string>
+    <string name="wifi">Wi-Fi</string>
+    <string name="bluetooth">Bluetooth</string>
+    <string name="screen_cast">Ekran uzatish</string>
+    <string name="airplane">Avia rejim</string>
+    <string name="auto_rotate">Avto-burilish</string>
+    <string name="settings">Sozlamalar</string>
+    <string name="this_pc">Kompyuterim</string>
+</resources>

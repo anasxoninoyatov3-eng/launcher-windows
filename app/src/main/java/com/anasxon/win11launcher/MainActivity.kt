@@ -30,6 +30,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.anasxon.win11launcher.databinding.ActivityMainBinding
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -115,7 +116,7 @@ class MainActivity : AppCompatActivity() {
         val screenWidthDp = resources.configuration.screenWidthDp
 
         (binding.desktopRecyclerView.layoutManager as? GridLayoutManager)?.spanCount =
-            if (isLandscape) 8 else 4
+            if (isLandscape) 6 else 8
         (binding.startAppsRecyclerView.layoutManager as? GridLayoutManager)?.spanCount =
             if (isLandscape) 6 else 4
 
@@ -141,7 +142,12 @@ class MainActivity : AppCompatActivity() {
             onLongOrRightClick = { item, anchor -> showAppContextMenu(item, anchor, isDesktop = true) }
         )
         binding.desktopRecyclerView.apply {
-            layoutManager = GridLayoutManager(this@MainActivity, if (isLandscape) 8 else 4)
+            layoutManager = GridLayoutManager(
+                this@MainActivity,
+                if (isLandscape) 6 else 8,
+                RecyclerView.HORIZONTAL,
+                false
+            )
             adapter = desktopAdapter
             setHasFixedSize(true)
             setItemViewCacheSize(32)
@@ -366,15 +372,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshQuickSettingsState() {
+        val activeColor = android.graphics.Color.parseColor("#081422")
+        val inactiveColor = android.graphics.Color.WHITE
+
         val wifiOn = sys.isWifiEnabled()
         val wifiConnected = sys.isWifiConnected()
         binding.tileWifi.setBackgroundResource(
             if (wifiOn) R.drawable.bg_quick_tile_active else R.drawable.bg_quick_tile_inactive
         )
+        binding.iconWifiTile.setColorFilter(if (wifiOn) activeColor else inactiveColor)
         binding.txtWifiStatus.text = when {
             wifiConnected -> "Wi-Fi ulangan"
-            wifiOn -> "Wi-Fi yoqilgan"
-            else -> "Wi-Fi o'chiq"
+            wifiOn -> "Wi-Fi yoniq"
+            else -> "Wi-Fi"
         }
         binding.trayWifiIcon.alpha = if (wifiOn) 1.0f else 0.4f
 
@@ -382,18 +392,21 @@ class MainActivity : AppCompatActivity() {
         binding.tileBluetooth.setBackgroundResource(
             if (btOn) R.drawable.bg_quick_tile_active else R.drawable.bg_quick_tile_inactive
         )
-        binding.txtBtStatus.text = if (btOn) "Bluetooth yoniq" else "Bluetooth"
+        binding.iconBtTile.setColorFilter(if (btOn) activeColor else inactiveColor)
+        binding.txtBtStatus.text = if (btOn) "Ulangan" else "Bluetooth"
         binding.trayBtIcon.alpha = if (btOn) 1.0f else 0.45f
 
         val airplaneOn = sys.isAirplaneModeOn()
         binding.tileAirplane.setBackgroundResource(
             if (airplaneOn) R.drawable.bg_quick_tile_active else R.drawable.bg_quick_tile_inactive
         )
+        binding.iconAirplaneTile.setColorFilter(if (airplaneOn) activeColor else inactiveColor)
 
         val autoRotate = sys.isAutoRotateOn()
         binding.tileRotate.setBackgroundResource(
             if (autoRotate) R.drawable.bg_quick_tile_active else R.drawable.bg_quick_tile_inactive
         )
+        binding.iconRotateTile.setColorFilter(if (autoRotate) activeColor else inactiveColor)
         binding.txtRotateStatus.text = if (autoRotate) "Avto-burilish" else "Qulflangan"
 
         binding.seekBrightness.progress = sys.getBrightnessPercent()
@@ -595,7 +608,7 @@ class MainActivity : AppCompatActivity() {
                 text = title
                 textSize = 13f
                 setTextColor(getColor(R.color.win11_text_primary))
-                setBackgroundResource(R.drawable.bg_taskbar_pill)
+                setBackgroundResource(R.drawable.bg_transparent_item)
                 setPadding(24, 20, 24, 20)
                 layoutParams = LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
@@ -625,12 +638,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun applySavedWallpaper() {
-        val res = if (repo.getWallpaperIndex() == 0) {
-            R.drawable.bg_win11_bloom
-        } else {
-            R.drawable.bg_win11_bloom_sunset
+        val variant = repo.getWallpaperIndex()
+        val dm = resources.displayMetrics
+        lifecycleScope.launch {
+            val bmp = WallpaperRenderer.renderBloomWallpaper(dm.widthPixels, dm.heightPixels, variant)
+            binding.wallpaperImageView.setImageBitmap(bmp)
         }
-        binding.rootContainer.setBackgroundResource(res)
     }
 
     private fun launchItem(item: AppItem) {

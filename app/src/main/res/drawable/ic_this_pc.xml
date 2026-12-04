@@ -3,16 +3,25 @@
     android:height="48dp"
     android:viewportWidth="48"
     android:viewportHeight="48">
+    <!-- Stand -->
     <path
-        android:fillColor="#3A4759"
-        android:pathData="M6,10C6,8.34 7.34,7 9,7H39C40.66,7 42,8.34 42,10V32C42,33.66 40.66,35 39,35H9C7.34,35 6,33.66 6,32V10Z" />
+        android:fillColor="#7B8BA1"
+        android:pathData="M21,34H27V39H21Z" />
     <path
-        android:fillColor="#2A8AF2"
-        android:pathData="M9,10H39V32H9V10Z" />
+        android:fillColor="#A7B5C7"
+        android:pathData="M14,39C14,38.45 14.45,38 15,38H33C33.55,38 34,38.45 34,39V40.5C34,41.05 33.55,41.5 33,41.5H15C14.45,41.5 14,41.05 14,40.5V39Z" />
+    <!-- Monitor frame -->
+    <path
+        android:fillColor="#2D3748"
+        android:pathData="M5,10C5,8.34 6.34,7 8,7H40C41.66,7 43,8.34 43,10V32C43,33.66 41.66,35 40,35H8C6.34,35 5,33.66 5,32V10Z" />
+    <!-- Win11 screen -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M7.5,9.5H40.5V32.5H7.5V9.5Z" />
+    <path
+        android:fillColor="#1E88E5"
+        android:pathData="M7.5,9.5H28L19,32.5H7.5V9.5Z" />
     <path
         android:fillColor="#60CDFF"
-        android:pathData="M9,10H24V21H9V10Z" />
-    <path
-        android:fillColor="#8DA0B5"
-        android:pathData="M21,35H27V39H34V42H14V39H21V35Z" />
+        android:pathData="M16,15C20,12 27,13 31,18C27,22 21,23 16,15Z" />
 </vector>

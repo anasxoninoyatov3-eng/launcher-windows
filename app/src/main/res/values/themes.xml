@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.HyperDroid" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/win11_wallpaper_base</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>
